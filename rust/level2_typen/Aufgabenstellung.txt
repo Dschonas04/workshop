@@ -1,0 +1,35 @@
+════════════════════════════════════════════════════════════════
+  LEVEL 2: typen -- AUFGABENSTELLUNG
+════════════════════════════════════════════════════════════════
+
+  Schreibe deine Lösung in src/lib.rs, ersetze jedes todo!().
+  Die Tests in tests/pruefung.rs sind die Aufgabe.
+
+  Prüfen mit:  ./pruefen.sh 2
+  Musterlösung danach:  Loesungen/level2/
+
+  AUFGABE 2.1
+  ──────────────────────────────────
+  Person::neu legt eine Person mit Name und Alter an.
+  ist_erwachsen ist wahr ab 18.
+  altere erhöht das Alter um eins.
+
+  AUFGABE 2.2
+  ──────────────────────────────────
+  Form::flaeche berechnet die Fläche von Kreis (pi * r * r, nutze
+  std::f64::consts::PI), Rechteck und Dreieck (grundseite * hoehe / 2).
+
+  AUFGABE 2.3
+  ──────────────────────────────────
+  lies_alter wandelt Text in ein Alter:
+  - nach trim() leer               -> Err(AlterFehler::Leer)
+  - keine ganze Zahl               -> Err(AlterFehler::KeineZahl(text))
+                                      mit dem getrimmten Text
+  - kleiner als 0                  -> Err(AlterFehler::Negativ(zahl))
+  - sonst                          -> Ok(zahl als u32)
+
+  AUFGABE 2.4
+  ──────────────────────────────────
+  summe_alter liest alle Zeilen mit lies_alter und gibt die Summe
+  zurück. Beim ersten Fehler gibt sie genau diesen Fehler zurück.
+  Nutze den Operator ?.

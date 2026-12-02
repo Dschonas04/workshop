@@ -1,0 +1,22 @@
+# Rust-Workshop: ein Workspace, jedes Level und jede Musterlösung ist ein
+# eigenes Paket. Geprüft wird mit cargo test, siehe pruefen.sh.
+[workspace]
+resolver = "2"
+members = [
+    "level1_grundlagen",
+    "level2_typen",
+    "level3_traits",
+    "level4_nebenlaeufigkeit",
+    "abschluss",
+    "Loesungen/level1",
+    "Loesungen/level2",
+    "Loesungen/level3",
+    "Loesungen/level4",
+    "Loesungen/abschluss",
+]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+publish = false

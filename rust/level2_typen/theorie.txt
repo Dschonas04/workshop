@@ -1,0 +1,87 @@
+════════════════════════════════════════════════════════════════
+  LEVEL 2: Eigene Typen -- Structs, Enums, Fehler
+════════════════════════════════════════════════════════════════
+
+  Lernziel: Du baust eigene Datentypen, gibst ihnen Methoden und
+  meldest Fehler so, dass der Aufrufer sie behandeln muss.
+
+
+  Struct
+  ─────────────
+      pub struct Person {
+          pub name: String,
+          pub alter: u32,
+      }
+
+  Methoden stehen in einem impl-Block:
+
+      impl Person {
+          pub fn neu(name: &str, alter: u32) -> Person {     ohne self:
+              Person { name: name.to_string(), alter }    "Konstruktor"
+          }
+          pub fn ist_erwachsen(&self) -> bool { ... }      liest
+          pub fn altere(&mut self) { self.alter += 1; }    ändert
+      }
+
+  &self leiht das Objekt lesend aus, &mut self schreibend, self
+  verbraucht es.
+
+
+  Enum
+  ─────────────
+  Ein Enum ist genau eine von mehreren Varianten, und jede Variante
+  darf eigene Daten tragen:
+
+      pub enum Form {
+          Kreis { radius: f64 },
+          Rechteck { breite: f64, hoehe: f64 },
+      }
+
+      match form {
+          Form::Kreis { radius } => 3.14 * radius * radius,
+          Form::Rechteck { breite, hoehe } => breite * hoehe,
+      }
+
+  Vergisst du eine Variante, übersetzt match nicht. Kommt später eine
+  dazu, zeigt dir der Compiler jede Stelle, die sie noch nicht kennt.
+
+
+  derive
+  ─────────────
+      #[derive(Debug, Clone, PartialEq)]
+
+  Lässt den Compiler Standardverhalten erzeugen: Debug für {:?},
+  Clone für .clone(), PartialEq für ==. Die Tests brauchen
+  PartialEq, um Ergebnisse zu vergleichen.
+
+
+  Result: Erfolg oder Fehler
+  ─────────────
+      fn teile(a: f64, b: f64) -> Result<f64, String> {
+          if b == 0.0 { Err("durch null".to_string()) } else { Ok(a / b) }
+      }
+
+  Ein eigener Fehlertyp ist meist ein Enum. Damit sieht der Aufrufer,
+  welche Fehler möglich sind, und kann sie einzeln behandeln:
+
+      #[derive(Debug, PartialEq)]
+      pub enum AlterFehler { Leer, KeineZahl(String), Negativ(i64) }
+
+
+  Der Operator ?
+  ─────────────
+      fn summe(a: &str, b: &str) -> Result<i64, ParseIntError> {
+          let x: i64 = a.parse()?;       bei Err sofort zurück
+          let y: i64 = b.parse()?;
+          Ok(x + y)
+      }
+
+  ? packt Ok aus oder gibt den Fehler an den Aufrufer weiter. Das
+  ersetzt try/catch und bleibt an jeder Zeile sichtbar.
+
+
+  Text in Zahlen
+  ─────────────
+      "42".parse::<i64>()         Ok(42)
+      "abc".parse::<i64>()        Err(...)
+      "  7 ".trim()               "7"

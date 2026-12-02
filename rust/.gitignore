@@ -1,0 +1,9 @@
+# Rust-Erzeugnisse
+/target/
+Cargo.lock
+
+# Betriebssystem und Editor
+.DS_Store
+Thumbs.db
+.idea/
+*.swp

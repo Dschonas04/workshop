@@ -1,0 +1,43 @@
+════════════════════════════════════════════════════════════════
+  LEVEL 1: grundlagen -- AUFGABENSTELLUNG
+════════════════════════════════════════════════════════════════
+
+  Schreibe deine Lösung in src/lib.rs. Die Signaturen stehen schon
+  da -- die Tests rufen sie so auf. Ersetze jeweils todo!() durch
+  deinen Code.
+
+  Die Tests in tests/pruefung.rs sind die Aufgabe. Ändere sie nicht:
+  sobald sie grün sind, stimmt deine Lösung.
+
+  Prüfen mit:  ./pruefen.sh 1
+  Musterlösung danach:  Loesungen/level1/
+
+  AUFGABE 1.1
+  ──────────────────────────────────
+  addiere gibt die Summe von a und b zurück.
+
+  AUFGABE 1.2
+  ──────────────────────────────────
+  groesster gibt den größten Wert der Liste als Some zurück. Bei
+  einer leeren Liste gibt er None zurück.
+
+  AUFGABE 1.3
+  ──────────────────────────────────
+  fizz gibt für Vielfache von 3 "Fizz", für Vielfache von 5 "Buzz",
+  für Vielfache von beidem "FizzBuzz" und sonst die Zahl als Text
+  zurück (n.to_string()).
+
+  AUFGABE 1.4
+  ──────────────────────────────────
+  zeichen zählt die Zeichen eines Textes, nicht die Bytes.
+  "Grüße" hat 5 Zeichen.
+
+  AUFGABE 1.5
+  ──────────────────────────────────
+  ergaenze hängt an den ausgeliehenen Text ein Leerzeichen und dann
+  das Wort an. Ist der Text leer, kommt nur das Wort dazu.
+
+  AUFGABE 1.6
+  ──────────────────────────────────
+  rechne rechnet a op b für op '+', '-', '*' und '/'. Teilen durch
+  null und unbekannte Zeichen ergeben None. Nutze match.

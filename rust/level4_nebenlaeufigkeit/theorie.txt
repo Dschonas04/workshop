@@ -1,0 +1,90 @@
+════════════════════════════════════════════════════════════════
+  LEVEL 4: Smart Pointer und Nebenläufigkeit
+════════════════════════════════════════════════════════════════
+
+  Lernziel: Du baust rekursive Datenstrukturen, teilst Werte
+  zwischen mehreren Besitzern und verteilst Arbeit auf Threads,
+  ohne dass sich zwei in die Quere kommen.
+
+
+  Box: ein Wert auf dem Heap
+  ─────────────
+  Ein Typ, der sich selbst enthält, hätte unendliche Größe. Box legt
+  den inneren Wert auf den Heap, übrig bleibt ein Zeiger fester Größe:
+
+      enum Ausdruck {
+          Zahl(i64),
+          Plus(Box<Ausdruck>, Box<Ausdruck>),
+      }
+
+      Ausdruck::Plus(Box::new(Ausdruck::Zahl(1)), Box::new(Ausdruck::Zahl(2)))
+
+
+  Rc und RefCell: mehrere Besitzer
+  ─────────────
+  Rc<T> zählt Besitzer mit. Rc::clone kopiert nur den Zeiger, der
+  Wert verschwindet erst mit dem letzten Besitzer.
+
+      let a = Rc::new(5);
+      let b = Rc::clone(&a);
+      Rc::strong_count(&a)          2
+
+  Rc erlaubt nur Lesen. Soll der geteilte Wert sich ändern, kommt
+  RefCell dazu: die Ausleihregeln werden dann zur Laufzeit geprüft
+  statt beim Übersetzen.
+
+      let liste = Rc::new(RefCell::new(Vec::new()));
+      liste.borrow_mut().push(1);   schreibend ausleihen
+      liste.borrow().len()          lesend ausleihen
+
+  Rc und RefCell gelten nur innerhalb eines Threads.
+
+
+  Threads
+  ─────────────
+      let griff = thread::spawn(move || 40 + 2);
+      let ergebnis = griff.join().unwrap();      wartet, liefert 42
+
+  Mit thread::scope dürfen Threads Daten aus der Umgebung ausleihen,
+  weil feststeht, dass alle vor dem Ende des Blocks fertig sind:
+
+      thread::scope(|s| {
+          for teil in zahlen.chunks(100) {
+              s.spawn(move || teil.iter().sum::<u64>());
+          }
+      });
+
+
+  Arc und Mutex: geteilt über Threads
+  ─────────────
+  Arc ist Rc für Threads. Mutex lässt immer nur einen Thread an den
+  Wert:
+
+      let zaehler = Arc::new(Mutex::new(0));
+      let z = Arc::clone(&zaehler);
+      thread::spawn(move || { *z.lock().unwrap() += 1; });
+
+  Wer versucht, Rc oder RefCell an einen anderen Thread zu geben,
+  bekommt einen Fehler beim Übersetzen. Ein Datenwettlauf wie in
+  anderen Sprachen kann hier gar nicht erst entstehen.
+
+
+  Kanäle
+  ─────────────
+      let (sender, empfaenger) = mpsc::channel();
+      let s2 = sender.clone();                   mehrere Sender
+      thread::spawn(move || s2.send(7).unwrap());
+      drop(sender);                              eigenen Sender schließen
+      for wert in empfaenger { ... }             endet, wenn alle Sender weg sind
+
+
+  Ausblick: async und unsafe
+  ─────────────
+  async fn und .await verteilen viele wartende Aufgaben auf wenige
+  Threads, etwa tausende Netzverbindungen. Dafür braucht es eine
+  Laufzeit wie tokio; die Standardbibliothek bringt keine mit.
+
+  unsafe erlaubt fünf Dinge, die der Compiler nicht prüfen kann,
+  etwa rohe Zeiger dereferenzieren oder C-Funktionen rufen. Es
+  schaltet die Prüfungen nicht ab, sondern macht dich für genau
+  diese Stelle verantwortlich. Im normalen Code braucht man es nie.

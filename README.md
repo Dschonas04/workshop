@@ -14,6 +14,7 @@ Musterlösungen liegen jeweils unter `Loesungen/`.
 | [Go](go/) | Go in vier Leveln, geprüft von `go test -race` | [![Go](https://github.com/Dschonas04/workshop/actions/workflows/go.yml/badge.svg)](https://github.com/Dschonas04/workshop/actions/workflows/go.yml) |
 | [PowerShell](powershell/) | PowerShell von null in neun Leveln | [![PowerShell](https://github.com/Dschonas04/workshop/actions/workflows/powershell.yml/badge.svg)](https://github.com/Dschonas04/workshop/actions/workflows/powershell.yml) |
 | [React](react/) | React in vier Leveln, geprüft von Vitest und TypeScript | [![React](https://github.com/Dschonas04/workshop/actions/workflows/react.yml/badge.svg)](https://github.com/Dschonas04/workshop/actions/workflows/react.yml) |
+| [Rust](rust/) | Rust in vier Leveln, geprüft von `cargo test` und Clippy | [![Rust](https://github.com/Dschonas04/workshop/actions/workflows/rust.yml/badge.svg)](https://github.com/Dschonas04/workshop/actions/workflows/rust.yml) |
 | [Shell](shell/) | Bash Schritt für Schritt in fünf Leveln | [![Shell](https://github.com/Dschonas04/workshop/actions/workflows/shell.yml/badge.svg)](https://github.com/Dschonas04/workshop/actions/workflows/shell.yml) |
 | [Terraform](terraform/) | Terraform und OpenTofu in vier Leveln, ohne Cloud-Konto | [![Terraform](https://github.com/Dschonas04/workshop/actions/workflows/terraform.yml/badge.svg)](https://github.com/Dschonas04/workshop/actions/workflows/terraform.yml) |
 

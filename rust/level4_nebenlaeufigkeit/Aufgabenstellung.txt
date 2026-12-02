@@ -1,0 +1,39 @@
+════════════════════════════════════════════════════════════════
+  LEVEL 4: nebenlaeufigkeit -- AUFGABENSTELLUNG
+════════════════════════════════════════════════════════════════
+
+  Schreibe deine Lösung in src/lib.rs, ersetze jedes todo!().
+  Die Tests in tests/pruefung.rs sind die Aufgabe.
+
+  Prüfen mit:  ./pruefen.sh 4
+  Musterlösung danach:  Loesungen/level4/
+
+  AUFGABE 4.1
+  ──────────────────────────────────
+  Ausdruck::auswerten rechnet einen Ausdrucksbaum aus Zahlen, Plus
+  und Mal aus. Rekursiv.
+
+  AUFGABE 4.2
+  ──────────────────────────────────
+  geteilte_liste gibt zwei Griffe auf DIESELBE Liste zurück. Was über
+  den einen hinzukommt, sieht man über den anderen. Nutze Rc und
+  RefCell.
+
+  AUFGABE 4.3
+  ──────────────────────────────────
+  summe_parallel teilt die Zahlen in teile etwa gleich große Stücke,
+  summiert jedes Stück in einem eigenen Thread und addiert die
+  Teilsummen. teile ist mindestens 1. Nutze thread::scope und
+  chunks.
+
+  AUFGABE 4.4
+  ──────────────────────────────────
+  zaehle_gemeinsam startet threads Threads, jeder erhöht einen
+  gemeinsamen Zähler je-mal um eins. Ergebnis ist der Endstand.
+  Nutze Arc und Mutex.
+
+  AUFGABE 4.5
+  ──────────────────────────────────
+  quadrate_ueber_kanal startet für jede Zahl 0..n einen Thread, der
+  ihr Quadrat über einen Kanal schickt. Die Funktion sammelt alle
+  Quadrate ein und gibt sie aufsteigend sortiert zurück.

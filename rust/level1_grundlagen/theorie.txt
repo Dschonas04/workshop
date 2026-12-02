@@ -1,0 +1,110 @@
+════════════════════════════════════════════════════════════════
+  LEVEL 1: Grundlagen -- Werte, Funktionen, Besitz
+════════════════════════════════════════════════════════════════
+
+  Lernziel: Du schreibst Funktionen, arbeitest mit Text und Listen
+  und verstehst, wem ein Wert gehört und wer ihn nur ausleiht.
+
+
+  Variablen
+  ─────────────
+      let name = "Max";            unveränderlich, Typ wird erschlossen
+      let mut zaehler = 0;         mut: darf sich ändern
+      let alter: u32 = 25;         Typ ausdrücklich
+
+  Ohne mut lässt sich ein Wert nicht ändern. Das ist der Normalfall
+  und kein Ärgernis: der Compiler zeigt dir jede Stelle, an der sich
+  etwas ändert.
+
+  Ganze Zahlen: i32, i64 (mit Vorzeichen), u32, u64, usize (ohne).
+  Kommazahlen: f64. Dazu bool, char (ein Unicode-Zeichen) und Text.
+
+
+  Funktionen
+  ─────────────
+      fn addiere(a: i32, b: i32) -> i32 {
+          a + b
+      }
+
+  Der letzte Ausdruck ohne Semikolon ist der Rückgabewert. return
+  gibt es auch, man braucht es aber nur für frühes Aussteigen.
+
+
+  if, match, Schleifen
+  ─────────────
+  if ist ein Ausdruck und liefert einen Wert:
+
+      let text = if n > 0 { "positiv" } else { "nicht positiv" };
+
+  match vergleicht mit Mustern und verlangt, dass jeder Fall
+  abgedeckt ist:
+
+      match zeichen {
+          '+' => a + b,
+          '-' => a - b,
+          _ => 0,                  alles andere
+      }
+
+      for i in 1..=10 { ... }      1 bis einschließlich 10
+      for z in &liste { ... }      über eine Liste, ohne sie zu verbrauchen
+      while bedingung { ... }
+      loop { ... break; }
+
+
+  Option: es gibt einen Wert oder keinen
+  ─────────────
+  Rust kennt kein null. Wo ein Wert fehlen kann, steht Option:
+
+      fn erster(liste: &[i32]) -> Option<i32> {
+          if liste.is_empty() { None } else { Some(liste[0]) }
+      }
+
+  Wer das Ergebnis nutzen will, muss den Fall None behandeln, sonst
+  übersetzt das Programm nicht.
+
+
+  Besitz (Ownership)
+  ─────────────
+  Jeder Wert hat genau einen Besitzer. Geht der Besitzer aus dem
+  Gültigkeitsbereich, wird der Wert freigegeben. Kein Garbage
+  Collector, kein free von Hand.
+
+      let a = String::from("Hallo");
+      let b = a;                   a ist jetzt UNGÜLTIG, b besitzt den Text
+      // println!("{a}");        Fehler beim Übersetzen
+
+  Zahlen, bool und char werden dagegen einfach kopiert.
+
+
+  Ausleihen (Borrowing)
+  ─────────────
+  Statt einen Wert zu übergeben, leiht man ihn aus:
+
+      fn laenge(s: &str) -> usize { s.len() }    nur lesen
+      fn ergaenze(s: &mut String) { s.push('!'); }   ändern
+
+  Die Regel: beliebig viele lesende Ausleihen ODER genau eine
+  schreibende, nie beides zugleich. Damit sind Datenwettläufe schon
+  beim Übersetzen ausgeschlossen.
+
+
+  String und &str
+  ─────────────
+  String gehört dir und kann wachsen. &str ist ein ausgeliehener
+  Blick auf Text, etwa ein Literal "Hallo" oder ein Teil eines
+  String. Funktionen, die nur lesen, nehmen &str.
+
+  Text ist UTF-8. len() zählt Bytes, nicht Zeichen:
+
+      "Grüße".len()              7 Bytes
+      "Grüße".chars().count()    5 Zeichen
+
+
+  Slices
+  ─────────────
+  &[i32] ist ein Blick auf eine Folge von Zahlen, egal ob sie in
+  einem Vec oder einem Array liegt:
+
+      fn summe(zahlen: &[i32]) -> i32 { zahlen.iter().sum() }
+      summe(&vec![1, 2, 3]);
+      summe(&[4, 5]);

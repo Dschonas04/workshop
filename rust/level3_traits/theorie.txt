@@ -1,0 +1,83 @@
+════════════════════════════════════════════════════════════════
+  LEVEL 3: Traits, Generics, Lebensdauern, Iteratoren
+════════════════════════════════════════════════════════════════
+
+  Lernziel: Du beschreibst gemeinsames Verhalten mit Traits,
+  schreibst Funktionen für viele Typen und verarbeitest Daten mit
+  Iteratoren und Closures.
+
+
+  Trait
+  ─────────────
+  Ein Trait legt fest, was ein Typ können muss:
+
+      pub trait Beschreibung {
+          fn beschreibe(&self) -> String;            muss jeder liefern
+          fn laut(&self) -> String {                 Vorgabe, darf man
+              self.beschreibe().to_uppercase()       überschreiben
+          }
+      }
+
+      impl Beschreibung for Buch {
+          fn beschreibe(&self) -> String { ... }
+      }
+
+  Vergleichbar mit Schnittstellen in Go oder Java, aber auch für
+  fremde Typen umsetzbar, etwa für i32.
+
+
+  Generics
+  ─────────────
+      fn groesstes<T: PartialOrd + Copy>(werte: &[T]) -> Option<T>
+
+  T ist ein Platzhalter für einen Typ. Die Grenze PartialOrd + Copy
+  sagt, was T können muss: vergleichen und kopieren. Der Compiler
+  erzeugt für jeden genutzten Typ eine eigene Fassung, zur Laufzeit
+  kostet das nichts.
+
+
+  Lebensdauern
+  ─────────────
+  Gibt eine Funktion eine Referenz zurück, muss klar sein, von
+  welchem Eingang sie stammt:
+
+      fn laengstes<'a>(a: &'a str, b: &'a str) -> &'a str
+
+  'a heißt: das Ergebnis lebt höchstens so lange wie a und b. Der
+  Compiler verhindert damit Referenzen auf bereits freigegebene
+  Werte. Meist erschließt er die Lebensdauern selbst; angeben muss
+  man sie nur, wenn es mehrere Möglichkeiten gibt.
+
+
+  Iteratoren
+  ─────────────
+      let quadrate: Vec<i32> = zahlen
+          .iter()                    über Referenzen
+          .filter(|z| *z % 2 == 0)   nur gerade
+          .map(|z| z * z)            quadrieren
+          .collect();                einsammeln
+
+  Weitere Bausteine: sum, count, max, min, any, all, find, enumerate,
+  zip, take, skip, rev, fold. Iteratoren sind faul: erst collect,
+  sum oder eine for-Schleife lässt sie laufen.
+
+
+  Closures
+  ─────────────
+      let verdopple = |x: i32| x * 2;
+      verdopple(4)                   8
+
+  Eine Closure darf Variablen aus der Umgebung benutzen. Mit move
+  übernimmt sie sie:
+
+      let mut stand = 0;
+      let mut weiter = move || { stand += 1; stand };
+
+  Als Parameter schreibt man ihren Typ über einen Trait:
+
+      fn anwenden<F: Fn(i32) -> i32>(f: F) ...     nur lesen
+      FnMut                                        darf Zustand ändern
+      FnOnce                                       nur einmal aufrufbar
+
+  impl FnMut() -> u32 als Rückgabetyp heißt: irgendeine Closure mit
+  dieser Signatur, den genauen Typ muss man nicht nennen.

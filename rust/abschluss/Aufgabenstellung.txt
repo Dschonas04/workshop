@@ -1,0 +1,37 @@
+════════════════════════════════════════════════════════════════
+  ABSCHLUSS: Wortzähler
+════════════════════════════════════════════════════════════════
+
+  Baue in src/lib.rs einen kleinen Wortzähler. Er bringt alles aus
+  den vier Leveln zusammen: Sammlungen, eigene Fehler, Traits und
+  Threads.
+
+  Verlangt sind drei Funktionen:
+
+  1. zaehle(text: &str) -> HashMap<String, usize>
+     Zählt Wörter, getrennt an Leerraum, Groß und Klein egal
+     ("Der" und "der" sind dasselbe Wort). Zeichen am Rand eines
+     Wortes, die weder Buchstabe noch Ziffer sind, fallen weg: aus
+     "Haus." wird "haus", aus "(Tür)" wird "tür". Bleibt nichts
+     übrig, zählt es nicht.
+
+  2. haeufigste(anzahl: &HashMap<String, usize>, n: usize) -> Vec<String>
+     Die n häufigsten Wörter, absteigend nach Anzahl. Bei gleicher
+     Anzahl alphabetisch. Sind weniger Wörter da, kommen eben
+     weniger zurück.
+
+  3. zaehle_quellen(quellen: &[Box<dyn Quelle>]) -> Result<HashMap<String, usize>, QuellFehler>
+     Liest jede Quelle in einem EIGENEN Thread, zählt dort und führt
+     die Ergebnisse zusammen. Quelle ist ein Trait mit name() und
+     text().
+
+     Scheitert eine Quelle, kommt ein QuellFehler mit ihrem Namen
+     und dem Grund zurück. Scheitern mehrere, gilt die erste in der
+     Reihenfolge der Liste.
+
+  Tipp: thread::scope, dann darf jeder Thread seine Quelle
+  ausleihen. Quelle verlangt Send + Sync, sonst ließe der Compiler
+  das nicht zu.
+
+  Prüfen mit:  ./pruefen.sh abschluss
+  Musterlösung danach:  Loesungen/abschluss/

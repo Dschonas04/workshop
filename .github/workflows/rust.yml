@@ -1,0 +1,36 @@
+name: Rust
+
+# Prüft bei jeder Änderung, dass alle Musterlösungen den Prüfer bestehen.
+# Damit ist sichergestellt, dass Aufgaben, Lösungen und Prüfungen
+# zusammenpassen.
+
+on:
+  push:
+    branches: [main]
+    paths: ['rust/**', '.github/workflows/rust.yml']
+  pull_request:
+    paths: ['rust/**', '.github/workflows/rust.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: rust
+
+jobs:
+  musterloesungen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy
+          rustup default stable
+      - name: Musterlösungen prüfen
+        run: ./pruefen.sh --loesung
+      - name: Übungen übersetzen
+        # Die Übungen müssen ohne eigene Lösung übersetzen, sonst
+        # bekommen Lernende Fehler, die nichts mit der Aufgabe zu tun haben.
+        run: cargo test --no-run --quiet -p uebung_level1 -p uebung_level2 -p uebung_level3 -p uebung_level4 -p uebung_abschluss

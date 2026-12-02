@@ -1,0 +1,43 @@
+════════════════════════════════════════════════════════════════
+  LEVEL 3: traits -- AUFGABENSTELLUNG
+════════════════════════════════════════════════════════════════
+
+  Schreibe deine Lösung in src/lib.rs, ersetze jedes todo!().
+  Die Tests in tests/pruefung.rs sind die Aufgabe.
+
+  Prüfen mit:  ./pruefen.sh 3
+  Musterlösung danach:  Loesungen/level3/
+
+  AUFGABE 3.1
+  ──────────────────────────────────
+  Setze den Trait Beschreibung für Buch und Film um:
+    Buch -> "<titel> von <autor>"
+    Film -> "<titel> (<minuten> min)"
+
+  Die Vorgabe kurz ist schon da. Sie liefert höchstens zehn Zeichen
+  und hängt "..." an, wenn gekürzt wurde. Mehr ist nicht zu tun,
+  als beschreibe umzusetzen.
+
+  AUFGABE 3.2
+  ──────────────────────────────────
+  groesstes liefert für eine Liste beliebiger vergleichbarer Werte
+  den größten als Some, bei leerer Liste None.
+
+  AUFGABE 3.3
+  ──────────────────────────────────
+  laengstes gibt den längeren der beiden Texte zurück (Zeichen
+  zählen). Sind beide gleich lang, den ersten.
+
+  AUFGABE 3.4
+  ──────────────────────────────────
+  gerade_quadrate gibt die Quadrate der geraden Zahlen zurück, in
+  der ursprünglichen Reihenfolge. Nur mit Iteratoren, ohne for.
+
+  AUFGABE 3.5
+  ──────────────────────────────────
+  anwenden ruft f für jeden Wert auf und sammelt die Ergebnisse.
+
+  AUFGABE 3.6
+  ──────────────────────────────────
+  zaehler gibt eine Closure zurück, die bei jedem Aufruf die nächste
+  Zahl liefert: 1, 2, 3, ... Jeder Zähler zählt für sich.
